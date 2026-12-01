@@ -1,31 +1,18 @@
+using MYAcademy_AirbnbProject.Services.Abstract;
+using MYAcademy_AirbnbProject.Services.Concrete;
 using MYAcademy_AirbnbProject.Settings;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.Configure<MongoDbSettings>(
+    builder.Configuration.GetSection("MongoDbSettings"));
 
-//// MongoDB Ayarlarý
-//builder.Services.Configure<MongoDbSettings>(
-//    builder.Configuration.GetSection("MongoDbSettings"));
+// AutoMapper
+builder.Services.AddAutoMapper(typeof(Program).Assembly);
 
-//// MongoDB Client
-//builder.Services.AddSingleton<IMongoClient>(sp =>
-//{
-//    var connectionString = builder.Configuration
-//        .GetValue<string>("MongoDbSettings:ConnectionString");
-
-//    return new MongoClient(connectionString);
-//});
-
-//// MongoDB Database
-//builder.Services.AddSingleton<IMongoDatabase>(sp =>
-//{
-//    var client = sp.GetRequiredService<IMongoClient>();
-
-//    var databaseName = builder.Configuration
-//        .GetValue<string>("MongoDbSettings:DatabaseName");
-
-//    return client.GetDatabase(databaseName);
-//});
+// Dependency Injection
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<ICityService, CityService>();    
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -51,8 +38,5 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
-
-
 
 app.Run();

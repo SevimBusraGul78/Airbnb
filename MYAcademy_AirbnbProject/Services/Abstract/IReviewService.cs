@@ -1,0 +1,17 @@
+﻿using MYAcademy_AirbnbProject.Dtos.ReviewDtos;
+
+namespace MYAcademy_AirbnbProject.Services.Abstract
+{
+    public interface IReviewService
+    {
+        Task<List<ResultReviewDto>> GetAllCitiesAsync();
+
+        Task CreateReviewAsync(CreateReviewDto createReviewDto);
+        Task UpdateReviewAsync(UpdateReviewDto updateReviewDto);
+
+        Task DeleteReviewAsync(string id);
+
+        Task<GetByIdReviewDto> GetByIdReviewAsync(string id);
+
+    }
+}
