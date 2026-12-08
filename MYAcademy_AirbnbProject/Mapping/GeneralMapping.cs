@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using MYAcademy_AirbnbProject.Dtos.AppUserDtos;
 using MYAcademy_AirbnbProject.Dtos.CategoryDtos;
 using MYAcademy_AirbnbProject.Dtos.CityDtos;
 using MYAcademy_AirbnbProject.Dtos.HouseDtos;
@@ -30,6 +31,12 @@ namespace MYAcademy_AirbnbProject.Mapping
             CreateMap<Review, UpdateReviewDto>().ReverseMap();
             CreateMap<Review, ResultReviewDto>().ReverseMap();
             CreateMap<Review,GetByIdReviewDto>().ReverseMap();
+
+            CreateMap<AppUser, CreateAppUserDto>().ReverseMap();
+
+            CreateMap<Review, ResultReviewWithAppUserDto>()
+            .ForMember(x => x.FirstName, opt => opt.Ignore())
+            .ForMember(x => x.LastName, opt => opt.Ignore());
 
         }
     }
