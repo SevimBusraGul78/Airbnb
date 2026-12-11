@@ -71,8 +71,14 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
 
         public async Task<double> GetAverageRatingAsync()
         {
-            var values=await _reviewCollection.Find(x => x.IsActive == true && x.Status =="Onaylandı").ToListAsync();
-            return Math.Round(values.Average(x => x.Rating),1);
+            var values = await _reviewCollection
+                .Find(x => x.IsActive == true && x.Status == "Onaylandı")
+                .ToListAsync();
+
+            if (!values.Any())
+                return 0;
+
+            return Math.Round(values.Average(x => x.Rating), 1);
         }
 
         public async Task<GetByIdReviewDto> GetByIdReviewAsync(string id)

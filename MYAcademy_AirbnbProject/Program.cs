@@ -14,7 +14,8 @@ builder.Services.AddAutoMapper(typeof(Program).Assembly);
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<ICityService, CityService>();    
 builder.Services.AddScoped<IReviewService,ReviewServices>();    
-builder.Services.AddScoped<IAppUserService, AppUserService>();  
+builder.Services.AddScoped<IAppUserService, AppUserService>();
+builder.Services.AddScoped<IHouseService, HouseService>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
